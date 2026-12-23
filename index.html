@@ -126,8 +126,8 @@
         }
 
         .logo-wrapper {
-            max-width: 620px;
-            width: 100%;
+            max-width: min(620px, 100%);
+            width: fit-content;
             padding: 10px;
             border-radius: 16px;
             background: linear-gradient(145deg, rgba(235, 198, 124, 0.22), rgba(214, 163, 74, 0.05));
@@ -136,9 +136,9 @@
 
         .logo-frame {
             display: block;
-            width: 100%;
+            width: auto;
+            max-width: 100%;
             max-height: 46vh;
-            object-fit: contain;
             height: auto;
             border-radius: 10px;
         }
@@ -651,7 +651,7 @@
         </p>
         <div class="hero-actions">
             <a href="#gallery" class="btn-primary">Explore the Collection</a>
-            <a href="https://alterasum.com" class="btn-secondary" target="_blank" rel="noopener">Play AlteraSum &#8599;</a>
+            <a href="alterasum.html" class="btn-secondary">Featured: AlteraSum</a>
         </div>
     </header>
 
@@ -676,10 +676,11 @@
                     <div class="spotlight-highlights">
                         <span class="spec-chip">27 Floors &middot; 6 Sectors</span>
                         <span class="spec-chip">6 Operative Classes</span>
-                        <span class="spec-chip">Free to Try &middot; Offline Play</span>
+                        <span class="spec-chip">Free to Try &middot; Web &amp; Android</span>
                     </div>
                     <div class="spotlight-actions">
-                        <a href="https://alterasum.com" class="btn-cyan" target="_blank" rel="noopener">Play at AlteraSum.com &#8599;</a>
+                        <a href="alterasum.html" class="btn-cyan">Explore AlteraSum</a>
+                        <a href="https://alterasum.com" class="btn-ghost-dark" target="_blank" rel="noopener">Play on Web &#8599;</a>
                         <a href="https://play.google.com/store/apps/details?id=com.acalistudios.alterasum" class="btn-ghost-dark" target="_blank" rel="noopener">Google Play &#8599;</a>
                     </div>
                 </div>
@@ -696,7 +697,7 @@
 
             <div class="collection-grid">
 
-                <a href="https://alterasum.com" class="app-card" id="card-alterasum" target="_blank" rel="noopener">
+                <a href="alterasum.html" class="app-card" id="card-alterasum">
                     <div class="app-card-top">
                         <div class="app-card-icon">
                             <img src="App/AlteraSum/alterasum-icon.png" alt="AlteraSum">
@@ -711,7 +712,7 @@
                     </p>
                     <div class="app-card-footer">
                         <span class="app-status live">Web &amp; Google Play</span>
-                        <span class="app-cta-text">Play &#8599;</span>
+                        <span class="app-cta-text">View &rarr;</span>
                     </div>
                 </a>
 

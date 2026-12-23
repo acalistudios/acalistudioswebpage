@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlteraSum | ACALI Studios</title>
+    <meta name="description" content="AlteraSum is a turn-based tactical cyberpunk roguelike set inside Altera Corp's clandestine bio-cybernetic tower. Play on the web at alterasum.com or on Android via Google Play.">
+    <link rel="icon" type="image/png" href="App/AlteraSum/alterasum-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #070b12;
+            --bg-surface: #0e1623;
+            --bg-card: rgba(15, 24, 38, 0.86);
+            --ink-primary: #eef4fb;
+            --ink-secondary: #a9bacd;
+            --ink-muted: #76889e;
+            --cyan: #22d3ee;
+            --cyan-soft: #67e8f9;
+            --sky: #38bdf8;
+            --amber: #f0b95b;
+            --border-subtle: rgba(148, 184, 218, 0.14);
+            --border-accent: rgba(56, 189, 248, 0.36);
+            --font-display: 'Cinzel', 'Georgia', serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--ink-primary);
+            margin: 0;
+            font-family: var(--font-body);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 32px;
+            background: rgba(7, 11, 18, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .back-link {
+            color: var(--ink-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--ink-primary);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-link {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 184, 218, 0.26);
+            color: var(--ink-primary);
+            font-weight: 600;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .top-link:hover {
+            border-color: var(--cyan-soft);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .top-cta {
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--sky), #06b6d4);
+            color: #051019;
+            font-weight: 700;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .top-cta:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* Cinematic Hero */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 82vh;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 112px 24px 60px;
+            overflow: hidden;
+            background: #070b12;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('App/AlteraSum/alterasum-keyart.webp');
+            background-size: cover;
+            background-position: center 22%;
+            opacity: 0.45;
+            transform: scale(1.02);
+        }
+
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 34%, rgba(7, 11, 18, 0.2), rgba(7, 11, 18, 0.84) 78%),
+                linear-gradient(180deg, rgba(7, 11, 18, 0.48) 0%, rgba(7, 11, 18, 0.66) 55%, var(--bg-deep) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .app-icon {
+            width: 136px;
+            height: 136px;
+            border-radius: 30px;
+            object-fit: cover;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 36px rgba(34, 211, 238, 0.22);
+            margin-bottom: 22px;
+        }
+
+        .hero-kicker {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--cyan-soft);
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            margin: 0 0 14px;
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.1;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-tagline {
+            max-width: 650px;
+            margin: 0 auto 26px;
+            font-size: 1.1rem;
+            color: #d6e2f0;
+            line-height: 1.65;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .stat-pill {
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(14, 22, 35, 0.82);
+            border: 1px solid rgba(148, 184, 218, 0.22);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #d7e6f5;
+            letter-spacing: 0.03em;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--sky), #06b6d4);
+            color: #04111b;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            box-shadow: 0 12px 32px rgba(6, 182, 212, 0.28);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn-android {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(103, 232, 249, 0.4);
+            background: rgba(14, 22, 35, 0.78);
+            color: var(--ink-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-android:hover {
+            border-color: var(--cyan-soft);
+            background: rgba(34, 211, 238, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .manual-note {
+            margin-top: 18px;
+            font-size: 0.86rem;
+            color: var(--ink-secondary);
+        }
+
+        .manual-note a {
+            color: var(--cyan-soft);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .manual-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Sections */
+        main {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 36px 24px 88px;
+        }
+
+        .content-block {
+            margin-bottom: 80px;
+        }
+
+        .section-eyebrow {
+            text-align: center;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--cyan-soft);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-primary);
+            margin: 0 0 16px;
+            text-align: center;
+        }
+
+        .section-lead {
+            max-width: 740px;
+            margin: 0 auto 22px;
+            text-align: center;
+            font-size: 1.03rem;
+            color: var(--ink-secondary);
+            line-height: 1.8;
+        }
+
+        /* Pricing Banner */
+        .pricing-banner {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 34px;
+        }
+
+        .pricing-tier {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 26px 28px;
+        }
+
+        .pricing-tier.full-unlock {
+            border-color: var(--border-accent);
+            background: linear-gradient(160deg, rgba(16, 30, 48, 0.92), rgba(11, 18, 30, 0.95));
+        }
+
+        .tier-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--cyan-soft);
+            margin-bottom: 6px;
+        }
+
+        .pricing-tier h3 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            color: var(--ink-primary);
+        }
+
+        .pricing-tier p {
+            margin: 0;
+            font-size: 0.93rem;
+            color: var(--ink-secondary);
+            line-height: 1.65;
+        }
+
+        /* Operatives Grid */
+        .operatives-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 34px;
+        }
+
+        .operative-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 24px 20px 22px;
+            text-align: center;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .operative-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-accent);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .operative-portrait-wrap {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.16), rgba(9, 14, 24, 0.92) 72%);
+            border: 1px solid rgba(148, 184, 218, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 6px;
+        }
+
+        .operative-portrait-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .operative-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--cyan-soft);
+        }
+
+        .operative-badge.unlock {
+            background: rgba(240, 185, 91, 0.12);
+            color: var(--amber);
+        }
+
+        .operative-card h3 {
+            margin: 0 0 6px;
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            letter-spacing: 0.08em;
+            color: var(--ink-primary);
+        }
+
+        .operative-role {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--cyan-soft);
+            margin: 0 0 8px;
+            letter-spacing: 0.04em;
+        }
+
+        .operative-card p {
+            margin: 0;
+            font-size: 0.87rem;
+            color: var(--ink-secondary);
+            line-height: 1.6;
+        }
+
+        /* Artwork Showcase */
+        .artwork-frame {
+            margin-top: 28px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-accent);
+            background: var(--bg-surface);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .artwork-frame:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
+        }
+
+        .artwork-frame img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .artwork-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+        }
+
+        .artwork-bar span {
+            color: var(--cyan-soft);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+            margin-top: 32px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 26px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan-soft);
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 8px;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-primary);
+        }
+
+        .feature-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            line-height: 1.65;
+        }
+
+        /* Play Anywhere CTA Card */
+        .play-banner {
+            background: linear-gradient(145deg, rgba(16, 30, 48, 0.92), rgba(9, 14, 24, 0.96));
+            border: 1px solid var(--border-accent);
+            border-radius: 20px;
+            padding: 44px 32px;
+            text-align: center;
+        }
+
+        .play-banner h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+
+        .play-banner p {
+            max-width: 580px;
+            margin: 0 auto 28px;
+            color: var(--ink-secondary);
+            font-size: 0.98rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 12, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 1000;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 1180px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: 12px;
+            border: 1px solid var(--border-accent);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -42px;
+            right: 0;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            padding: 56px 24px;
+            width: 100%;
+            text-align: center;
+            color: var(--ink-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border-subtle);
+            background: #05080d;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 22px;
+            margin-top: 18px;
+        }
+
+        .footer-link {
+            color: var(--ink-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.78rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--cyan-soft);
+        }
+
+        @media (max-width: 860px) {
+            .operatives-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-banner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                padding: 14px 16px;
+            }
+
+            .top-link {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 100px 18px 48px;
+            }
+
+            .app-icon {
+                width: 112px;
+                height: 112px;
+                border-radius: 24px;
+            }
+
+            .operatives-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-bar" aria-label="Page navigation">
+        <a href="index.html" class="back-link">&#8592; ACALI Studios</a>
+        <div class="top-actions">
+            <a href="https://play.google.com/store/apps/details?id=com.acalistudios.alterasum" class="top-link" target="_blank" rel="noopener">Android</a>
+            <a href="https://alterasum.com" class="top-cta" target="_blank" rel="noopener">Play on Web &#8599;</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+            <img src="App/AlteraSum/alterasum-icon.png" alt="AlteraSum Icon" class="app-icon">
+            <div class="hero-kicker">Turn-Based Tactical Cyberpunk Roguelike</div>
+            <h1>AlteraSum</h1>
+            <p class="hero-tagline">
+                Wake up in Altera Corp's darkest bio-cybernetic tower. Fight through 27 procedural floors, splice enemy DNA, hack corporate security, and unlock 9 branching endings.
+            </p>
+            <div class="hero-stats">
+                <span class="stat-pill">27 Procedural Floors</span>
+                <span class="stat-pill">6 Distinct Sectors</span>
+                <span class="stat-pill">6 Operative Classes</span>
+                <span class="stat-pill">9 Branching Endings</span>
+                <span class="stat-pill">Zero Ads &middot; Offline Play</span>
+            </div>
+            <div class="cta-row">
+                <a href="https://alterasum.com" class="btn-primary" target="_blank" rel="noopener">Play on the Web (AlteraSum.com) &#8599;</a>
+                <a href="https://play.google.com/store/apps/details?id=com.acalistudios.alterasum" class="btn-android" target="_blank" rel="noopener">Get it on Google Play &#8599;</a>
+            </div>
+            <p class="manual-note">
+                New to the tower? <a href="https://alterasum.com/manual" target="_blank" rel="noopener">Read the official AlteraSum Game Manual &#8599;</a>
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-block" aria-labelledby="premise-heading">
+            <div class="section-eyebrow">The Arcology</div>
+            <h2 id="premise-heading" class="section-title">Ascend the Tower</h2>
+            <p class="section-lead">
+                Stripped of your gear and left for dead in the <strong>Medical Ward</strong>, you must fight, scavenge, hack, and bio-splice your way across six distinct sectors — from bio-engineered horrors in the Research Labs to Corporate Security Enforcers, the Executive Suites, the Military-Industrial Complex, and the reality-warping <strong>Void Gate</strong> beyond.
+            </p>
+            <p class="section-lead" style="margin-bottom: 0;">
+                Built with zero ads, zero pay-to-win, and full offline play on Android — plus instant browser play at <a href="https://alterasum.com" target="_blank" rel="noopener" style="color: var(--cyan-soft);">alterasum.com</a>. See our <a href="App/AlteraSum/privacy-policy.html" style="color: var(--cyan-soft);">Privacy Policy</a> for details.
+            </p>
+
+            <div class="pricing-banner">
+                <div class="pricing-tier">
+                    <div class="tier-label">Free to Try &middot; Zero Ads</div>
+                    <h3>Sectors 1 &amp; 2 (Floors 1–10)</h3>
+                    <p>
+                        Play unlimited runs through the Medical Ward and Research Labs, face GOO-05 and the Facility Director, and master two free Subject Profiles: <strong>Breacher</strong> and <strong>Valkyrie</strong>.
+                    </p>
+                </div>
+                <div class="pricing-tier full-unlock">
+                    <div class="tier-label">One-Time Unlock &middot; $5.99</div>
+                    <h3>Complete Arcology Forever</h3>
+                    <p>
+                        Unlock Sectors 3–6 (Floors 11–27), all four remaining Subject Profiles (<strong>Phantom</strong>, <strong>Sentinel</strong>, <strong>Shinobi</strong>, <strong>Wraith</strong>), all 9 branching Story Endings with custom widescreen CGs, and offline play forever.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-block" aria-labelledby="operatives-heading">
+            <div class="section-eyebrow">Subject Profiles</div>
+            <h2 id="operatives-heading" class="section-title">6 Playable Operative Classes</h2>
+            <p class="section-lead">
+                Every operative brings distinct stat modifiers, tactical perks, drawbacks, and full 8-way directional combat sprites.
+            </p>
+            <div class="operatives-grid">
+                <article class="operative-card">
+                    <div class="operative-portrait-wrap">
+                        <img src="App/AlteraSum/operatives/breacher.webp" alt="Breacher operative portrait" loading="lazy">
+                    </div>
+                    <span class="operative-badge">Free to Play</span>
+                    <h3>Breacher</h3>
+                    <div class="operative-role">Assault Brawler</div>
+                    <p>Front-line shock trooper built to shatter cover, absorb punishment, and dominate close-quarters corridors.</p>
+                </article>
+                <article class="operative-card">
+                    <div class="operative-portrait-wrap">
+                        <img src="App/AlteraSum/operatives/valkyrie.webp" alt="Valkyrie operative portrait" loading="lazy">
+                    </div>
+                    <span class="operative-badge">Free to Play</span>
+                    <h3>Valkyrie</h3>
+                    <div class="operative-role">Balanced Tactical Operative</div>
+                    <p>Adaptable field specialist who pairs precision fire with versatile cybernetics across any sector threat.</p>
+                </article>
+                <article class="operative-card">
+                    <div class="operative-portrait-wrap">
+                        <img src="App/AlteraSum/operatives/phantom.webp" alt="Phantom operative portrait" loading="lazy">
+                    </div>
+                    <span class="operative-badge unlock">Full Unlock</span>
+                    <h3>Phantom</h3>
+                    <div class="operative-role">Stealth Infiltrator</div>
+                    <p>Slip past patrols, exploit shadows and smoke, and eliminate high-value targets before alarms trigger.</p>
+                </article>
+                <article class="operative-card">
+                    <div class="operative-portrait-wrap">
+                        <img src="App/AlteraSum/operatives/sentinel.webp" alt="Sentinel operative portrait" loading="lazy">
+                    </div>
+                    <span class="operative-badge unlock">Full Unlock</span>
+                    <h3>Sentinel</h3>
+                    <div class="operative-role">Armored Bastion</div>
+                    <p>Heavy defensive specialist designed to hold choke points, weather boss barrages, and outlast attrition.</p>
+                </article>
+                <article class="operative-card">
+                    <div class="operative-portrait-wrap">
+                        <img src="App/AlteraSum/operatives/shinobi.webp" alt="Shinobi operative portrait" loading="lazy">
+                    </div>
+                    <span class="operative-badge unlock">Full Unlock</span>
+                    <h3>Shinobi</h3>
+                    <div class="operative-role">Cyber-Blade Striker</div>
+                    <p>High-mobility melee assassin specializing in rapid repositioning, flanking strikes, and lethal bursts.</p>
+                </article>
+                <article class="operative-card">
+                    <div class="operative-portrait-wrap">
+                        <img src="App/AlteraSum/operatives/wraith.webp" alt="Wraith operative portrait" loading="lazy">
+                    </div>
+                    <span class="operative-badge unlock">Full Unlock</span>
+                    <h3>Wraith</h3>
+                    <div class="operative-role">Void &amp; Tech Specialist</div>
+                    <p>Master of experimental psychic powers, cybernetic abilities, and corporate Matrix breaches.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-block" aria-labelledby="art-heading">
+            <div class="section-eyebrow">Key Art</div>
+            <h2 id="art-heading" class="section-title">Confront the Singularity Core</h2>
+            <div class="artwork-frame" id="keyart-trigger" role="button" tabindex="0" aria-label="View AlteraSum key art full screen">
+                <img src="App/AlteraSum/alterasum-keyart.webp" alt="AlteraSum official key art showing an operative facing the Singularity Core" loading="lazy">
+                <div class="artwork-bar">
+                    Official AlteraSum Key Art &mdash; Sector 6: The Void Gate
+                    <span>View Full Screen</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-block" aria-labelledby="features-heading">
+            <div class="section-eyebrow">Core Mechanics</div>
+            <h2 id="features-heading" class="section-title">Tactical Systems</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>27 Floors &amp; 6 Boss Encounters</h3>
+                    <p>Battle Goo-05, The Director, Chief of Security, The Cybernetic CEO, A.J.A.X. Siege Tank, and the secret Singularity Core across 6 procedural sectors.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                    </div>
+                    <h3>Tactical Terrain Manipulation</h3>
+                    <p>Exploit cover pillars, bio-acid pools, chain-detonating plasma canisters, unstable void rifts, cracked secret walls, smoke bombs, gravity emitters, harpoons, and telekinesis.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+                    </div>
+                    <h3>Bio-Splicing &amp; Cybernetics</h3>
+                    <p>Equip 6 gear slots, stack branded cyberware implants with set synergies, harvest 6 enemy DNA gene strains, and trigger Phase Dash, EMP Blast, and Kinetic Shield.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>Matrix Hacking &amp; Nano-Forge</h3>
+                    <p>Breach corporate security terminals in an interactive Matrix hacking minigame, upgrade weapons and armor at Nano-Forge stations, and trade at VEND-R kiosks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <h3>9 Branching Endings &amp; Meta-Perks</h3>
+                    <p>Rescue or abandon Subject 14 (Claire), shatter or claim the Singularity Core, and unlock custom widescreen Ending CGs and permanent Codex meta-perks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    </div>
+                    <h3>Play Your Way — Web &amp; Android</h3>
+                    <p>Full keyboard (WASD, Arrows, Numpad, rebindable keys) and click-to-pathfind/shoot in your browser at alterasum.com, plus native touch and pinch-to-zoom on Android.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="play-banner" aria-labelledby="play-heading">
+            <h2 id="play-heading">Ready to Enter the Arcology?</h2>
+            <p>
+                Jump straight into Sectors 1 &amp; 2 for free in your browser at <strong>alterasum.com</strong> or download on Android from Google Play.
+            </p>
+            <div class="cta-row">
+                <a href="https://alterasum.com" class="btn-primary" target="_blank" rel="noopener">Play on Web (AlteraSum.com) &#8599;</a>
+                <a href="https://play.google.com/store/apps/details?id=com.acalistudios.alterasum" class="btn-android" target="_blank" rel="noopener">Get it on Google Play &#8599;</a>
+            </div>
+            <p class="manual-note" style="margin-top: 20px; margin-bottom: 0;">
+                <a href="https://alterasum.com/manual" target="_blank" rel="noopener">Open the AlteraSum Field Guide &amp; Game Manual &#8599;</a>
+            </p>
+        </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Key art preview">
+        <div class="lightbox-inner">
+            <button type="button" class="lightbox-close" id="lightbox-close">Close &times;</button>
+            <img src="App/AlteraSum/alterasum-keyart.webp" alt="AlteraSum official key art">
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin: 0; color: var(--ink-secondary); letter-spacing: 0.14em; font-family: var(--font-display);">&copy; 2026 ACALI STUDIOS</p>
+        <p style="font-size: 0.75rem; color: var(--ink-muted); margin-top: 8px;">ACALI Studios is a DBA of Pacific Summit Industries, LLC.</p>
+        <div class="footer-links">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="https://alterasum.com" class="footer-link" target="_blank" rel="noopener">AlteraSum.com</a>
+            <a href="https://alterasum.com/manual" class="footer-link" target="_blank" rel="noopener">Game Manual</a>
+            <a href="press.html" class="footer-link">Press</a>
+            <a href="App/AlteraSum/privacy-policy.html" class="footer-link">Privacy Policy</a>
+            <a href="mailto:acali@acalistudios.com" class="footer-link">Support</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const trigger = document.getElementById('keyart-trigger');
+            const lightbox = document.getElementById('lightbox');
+            const closeBtn = document.getElementById('lightbox-close');
+
+            function openLightbox() {
+                lightbox.classList.add('open');
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+            }
+
+            trigger.addEventListener('click', openLightbox);
+            trigger.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox();
+                }
+            });
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function (e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+            });
+        })();
+    </script>
+</body>
+</html>
