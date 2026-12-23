@@ -3,200 +3,819 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ACALI Studios</title>
+    <title>ACALI Studios — Independent Games &amp; Software</title>
+    <meta name="description" content="ACALI Studios is an independent software and game studio crafting AlteraSum, Mech Swarm: Tactics, ViaStellis, SpamStop, and retroTAP.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='38' fill='%23ebc67c'%3EA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Smooth scrolling for navigation links */
-        html { 
-            scroll-behavior: smooth; 
+        :root {
+            --bg-espresso: #14100d;
+            --bg-espresso-elevated: #1d1612;
+            --bg-parchment: #f5f1e8;
+            --bg-parchment-card: #fcfaf5;
+            --ink-light: #f4f1ea;
+            --ink-muted-light: #bfb6a6;
+            --ink-dark: #1d1713;
+            --ink-muted-dark: #5c5349;
+            --gold: #d6a34a;
+            --gold-bright: #ebc67c;
+            --gold-subtle: rgba(214, 163, 74, 0.24);
+            --border-dark: rgba(235, 198, 124, 0.16);
+            --border-light: rgba(29, 23, 19, 0.1);
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --font-display: 'Cinzel', 'Georgia', serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: #1a1410; /* Dark tone to match logo edges */
-            color: #f4f1ea;
+            background-color: var(--bg-espresso);
+            color: var(--ink-light);
             margin: 0;
-            font-family: 'Georgia', serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            font-family: var(--font-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Navigation Menu - Fixed and Transparent "Glass" Style */
+        /* Navigation */
         .main-nav {
             width: 100%;
             position: fixed;
             top: 0;
+            left: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 40px;
-            background-color: rgba(26, 20, 16, 0.6); 
-            backdrop-filter: blur(10px); 
+            padding: 18px 40px;
+            background: rgba(20, 16, 13, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             z-index: 1000;
-            box-sizing: border-box;
-            border-bottom: 1px solid rgba(209, 204, 192, 0.1);
+            border-bottom: 1px solid var(--border-dark);
         }
 
         .nav-brand {
-            font-weight: bold;
-            letter-spacing: 2px;
-            font-size: 1.2rem;
+            font-family: var(--font-display);
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            font-size: 1.05rem;
+            color: var(--gold-bright);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
         }
 
         .nav-links a {
-            color: #f4f1ea;
+            color: var(--ink-light);
             text-decoration: none;
-            margin-left: 30px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.12em;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.2s ease;
         }
 
-        /* Hero Section - Centered content with padding for the Nav bar */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-bright);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
         .hero-section {
-            height: 100vh;
+            min-height: 86vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 80px 20px 20px 20px; 
-            box-sizing: border-box;
+            padding: 96px 24px 48px;
+            position: relative;
+            background:
+                radial-gradient(ellipse 75% 55% at 50% 42%, rgba(182, 122, 42, 0.16), transparent 72%),
+                linear-gradient(180deg, #1a130e 0%, var(--bg-espresso) 100%);
+        }
+
+        .logo-wrapper {
+            max-width: 620px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(235, 198, 124, 0.22), rgba(214, 163, 74, 0.05));
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
         }
 
         .logo-frame {
-            max-width: 800px;
+            display: block;
             width: 100%;
+            max-height: 46vh;
+            object-fit: contain;
             height: auto;
-            border: 1px solid #d1ccc0;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border-radius: 10px;
         }
 
-        /* High-visibility Button positioned close to the logo */
-        .cta-button {
-            display: inline-block;
-            margin-top: 25px; 
-            padding: 16px 36px;
-            border: 2px solid #f4f1ea;
-            background-color: rgba(26, 20, 16, 0.8);
-            color: #f4f1ea;
-            text-decoration: none;
-            font-weight: bold;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            transition: all 0.4s;
+        .hero-tagline {
+            margin: 22px auto 0;
+            max-width: 560px;
+            font-size: 1.02rem;
+            color: var(--ink-muted-light);
+            font-weight: 400;
+            letter-spacing: 0.01em;
         }
 
-        .cta-button:hover {
-            background-color: #f4f1ea;
-            color: #1a1410;
-        }
-
-        /* Apps/Gallery Section Styling */
-        #gallery {
-            min-height: 100vh;
-            width: 100%;
-            padding: 100px 20px;
+        .hero-actions {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: #f4f1ea; 
-            color: #1a1a1a;
-            text-align: center;
-            box-sizing: border-box;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #1a120b;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 28px rgba(214, 163, 74, 0.24);
         }
 
-        .gallery-content {
-            max-width: 1000px;
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(214, 163, 74, 0.36);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: 1px solid rgba(244, 241, 234, 0.28);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--ink-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(244, 241, 234, 0.1);
+            border-color: rgba(244, 241, 234, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Featured Release Spotlight: AlteraSum */
+        .spotlight-section {
             width: 100%;
+            padding: 36px 24px 96px;
+            background: linear-gradient(180deg, var(--bg-espresso) 0%, #0f0c0a 100%);
         }
 
-        /* Footer for legal and contact info */
+        .section-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .section-eyebrow {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .spotlight-card {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: #0b111b;
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+        }
+
+        .spotlight-media {
+            position: relative;
+            min-height: 360px;
+            background: #070b12;
+        }
+
+        .spotlight-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .spotlight-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 65%, rgba(11, 17, 27, 0.92) 100%);
+            pointer-events: none;
+        }
+
+        .spotlight-body {
+            padding: 40px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .spotlight-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .spotlight-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+            flex-shrink: 0;
+        }
+
+        .spotlight-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            letter-spacing: 0.08em;
+            color: #f4f8fc;
+            line-height: 1.15;
+        }
+
+        .spotlight-subtitle {
+            margin: 4px 0 0;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #67e8f9;
+            font-weight: 600;
+        }
+
+        .spotlight-desc {
+            margin: 0 0 20px;
+            color: #c7d4e4;
+            font-size: 0.97rem;
+            line-height: 1.72;
+        }
+
+        .spotlight-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .spec-chip {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #d8e6f4;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            letter-spacing: 0.03em;
+        }
+
+        .spotlight-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-cyan {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #38bdf8, #06b6d4);
+            color: #06101a;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-cyan:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn-ghost-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 10px;
+            border: 1px solid rgba(103, 232, 249, 0.3);
+            color: #e2f1f8;
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-ghost-dark:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: rgba(103, 232, 249, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* Collection Section (Warm Parchment) */
+        #gallery {
+            width: 100%;
+            padding: 96px 24px 110px;
+            background:
+                radial-gradient(circle at 18% 0%, rgba(214, 163, 74, 0.1), transparent 42%),
+                var(--bg-parchment);
+            color: var(--ink-dark);
+        }
+
+        .gallery-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 56px;
+        }
+
+        .gallery-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+            color: var(--ink-dark);
+        }
+
+        .gallery-header p {
+            margin: 0;
+            color: var(--ink-muted-dark);
+            font-size: 1rem;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 26px;
+        }
+
+        .app-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-parchment-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 26px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 8px 24px rgba(29, 23, 19, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 42px rgba(29, 23, 19, 0.13);
+            border-color: rgba(182, 132, 48, 0.45);
+        }
+
+        .app-card-top {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .app-card-icon {
+            width: 82px;
+            height: 82px;
+            border-radius: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            border: 1px solid rgba(29, 23, 19, 0.08);
+            background: #14100d;
+        }
+
+        .app-card-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .app-card:hover .app-card-icon img {
+            transform: scale(1.06);
+        }
+
+        .app-card-meta {
+            text-align: left;
+        }
+
+        .app-card-genre {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #966a22;
+            margin-bottom: 4px;
+        }
+
+        .app-card-title {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-dark);
+            line-height: 1.25;
+        }
+
+        .app-card-desc {
+            margin: 0 0 22px;
+            font-size: 0.93rem;
+            color: var(--ink-muted-dark);
+            line-height: 1.65;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .app-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid rgba(29, 23, 19, 0.08);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .app-status {
+            color: #5a5248;
+            letter-spacing: 0.04em;
+        }
+
+        .app-status.live {
+            color: #1f6b4b;
+        }
+
+        .app-cta-text {
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink-dark);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .app-card:hover .app-cta-text {
+            color: #966a22;
+            transform: translateX(3px);
+        }
+
+        /* Footer */
         footer {
             width: 100%;
-            padding: 60px 40px;
+            padding: 64px 24px 56px;
             text-align: center;
-            background-color: #1a1410;
-            color: #d1ccc0;
-            border-top: 1px solid rgba(209, 204, 192, 0.1);
-            box-sizing: border-box;
+            background-color: var(--bg-espresso);
+            color: var(--ink-muted-light);
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            color: var(--gold-bright);
+            margin: 0 0 8px;
+        }
+
+        .footer-dba {
+            font-size: 0.78rem;
+            color: #8f8679;
+            margin: 0 0 28px;
+        }
+
+        .footer-group {
+            margin-bottom: 22px;
+        }
+
+        .footer-group-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #8f8679;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 22px;
         }
 
         .footer-links a {
-            color: #f4f1ea;
+            color: var(--ink-light);
             text-decoration: none;
             font-size: 0.8rem;
-            margin: 0 15px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.1em;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-bright);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .spotlight-card {
+                grid-template-columns: 1fr;
+            }
+
+            .spotlight-media {
+                min-height: 260px;
+            }
+
+            .spotlight-media::after {
+                background: linear-gradient(180deg, transparent 55%, rgba(11, 17, 27, 0.96) 100%);
+            }
+
+            .spotlight-body {
+                padding: 28px 24px 34px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .main-nav {
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 0.74rem;
+            }
+
+            .hero-section {
+                min-height: auto;
+                padding: 104px 18px 52px;
+            }
+
+            .spotlight-section {
+                padding: 20px 18px 72px;
+            }
+
+            #gallery {
+                padding: 72px 18px 84px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <nav class="main-nav">
-        <div class="nav-brand">ACALI STUDIOS</div>
+    <nav class="main-nav" aria-label="Primary">
+        <a href="#" class="nav-brand">ACALI STUDIOS</a>
         <div class="nav-links">
-            <a href="#gallery">Apps</a>
+            <a href="#featured">Featured</a>
+            <a href="#gallery">Collection</a>
             <a href="press.html">Press</a>
             <a href="mailto:acali@acalistudios.com">Contact</a>
         </div>
     </nav>
 
-    <div class="hero-section">
-        <img src="ACALI logo.png" alt="ACALI Studios Logo" class="logo-frame">
-        <a href="#gallery" class="cta-button">Enter the Studio</a>
-    </div>
+    <header class="hero-section">
+        <div class="logo-wrapper">
+            <img src="ACALI logo.png" alt="ACALI Studios" class="logo-frame">
+        </div>
+        <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0);">ACALI Studios</h1>
+        <p class="hero-tagline">
+            Independent games and privacy-first mobile software — built with craft, zero clutter, and respect for your time.
+        </p>
+        <div class="hero-actions">
+            <a href="#gallery" class="btn-primary">Explore the Collection</a>
+            <a href="https://alterasum.com" class="btn-secondary" target="_blank" rel="noopener">Play AlteraSum &#8599;</a>
+        </div>
+    </header>
 
-    <div id="gallery">
-        <div class="gallery-content">
-            <h2 style="text-transform: uppercase; letter-spacing: 3px; margin-bottom: 40px;">Our Collection</h2>
-            
-            <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
-                
+    <section id="featured" class="spotlight-section" aria-labelledby="featured-heading">
+        <div class="section-inner">
+            <div class="section-eyebrow">Featured Release</div>
+            <div class="spotlight-card">
+                <div class="spotlight-media">
+                    <img src="App/AlteraSum/alterasum-keyart.webp" alt="AlteraSum key art showing an operative confronting the Singularity Core">
+                </div>
+                <div class="spotlight-body">
+                    <div class="spotlight-header">
+                        <img src="App/AlteraSum/alterasum-icon.png" alt="AlteraSum icon" class="spotlight-icon">
+                        <div>
+                            <h2 id="featured-heading" class="spotlight-title">AlteraSum</h2>
+                            <p class="spotlight-subtitle">Tactical Cyberpunk Roguelike</p>
+                        </div>
+                    </div>
+                    <p class="spotlight-desc">
+                        Wake up in Altera Corp's clandestine bio-cybernetic tower. Fight across 27 procedural floors, splice enemy DNA, hack corporate security, and unlock 9 branching endings — with zero ads and zero pay-to-win.
+                    </p>
+                    <div class="spotlight-highlights">
+                        <span class="spec-chip">27 Floors &middot; 6 Sectors</span>
+                        <span class="spec-chip">6 Operative Classes</span>
+                        <span class="spec-chip">Free to Try &middot; Offline Play</span>
+                    </div>
+                    <div class="spotlight-actions">
+                        <a href="https://alterasum.com" class="btn-cyan" target="_blank" rel="noopener">Play at AlteraSum.com &#8599;</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.acalistudios.alterasum" class="btn-ghost-dark" target="_blank" rel="noopener">Google Play &#8599;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<a href="retroTAP.html" style="text-decoration: none; transition: transform 0.3s; display: block;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+    <main id="gallery">
+        <div class="section-inner">
+            <div class="gallery-header">
+                <h2>Our Collection</h2>
+                <p>Tactical games, retro arcade action, and thoughtful everyday tools crafted by ACALI Studios.</p>
+            </div>
 
-                    <div style="width: 200px; aspect-ratio: 1/1; overflow: hidden; border-radius: 40px; border: 1px solid rgba(209, 204, 192, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                        <img src="App/retroTAP/retrotap-icon.png" alt="retroTAP" style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="collection-grid">
+
+                <a href="https://alterasum.com" class="app-card" id="card-alterasum" target="_blank" rel="noopener">
+                    <div class="app-card-top">
+                        <div class="app-card-icon">
+                            <img src="App/AlteraSum/alterasum-icon.png" alt="AlteraSum">
+                        </div>
+                        <div class="app-card-meta">
+                            <div class="app-card-genre">Cyberpunk Roguelike</div>
+                            <h3 class="app-card-title">AlteraSum</h3>
+                        </div>
+                    </div>
+                    <p class="app-card-desc">
+                        Turn-based tactical roguelike inside a megacorporation's bio-cybernetic tower. 27 procedural floors, cyberware synergies, DNA splicing, and 9 endings.
+                    </p>
+                    <div class="app-card-footer">
+                        <span class="app-status live">Web &amp; Google Play</span>
+                        <span class="app-cta-text">Play &#8599;</span>
                     </div>
                 </a>
 
-
-                <a href="spamstop.html" style="text-decoration: none; transition: transform 0.3s; display: block;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="width: 200px; aspect-ratio: 1/1; overflow: hidden; border-radius: 40px; border: 1px solid rgba(209, 204, 192, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                        <img src="App/SpamStop/spamstop-icon.png" alt="SpamStop" style="width: 100%; height: 100%; object-fit: cover;">
+                <a href="mechswarm.html" class="app-card" id="card-mechswarm">
+                    <div class="app-card-top">
+                        <div class="app-card-icon">
+                            <img src="App/MechSwarm/mechswarm-icon.png" alt="Mech Swarm: Tactics">
+                        </div>
+                        <div class="app-card-meta">
+                            <div class="app-card-genre">Real-Time Tactics</div>
+                            <h3 class="app-card-title">Mech Swarm: Tactics</h3>
+                        </div>
+                    </div>
+                    <p class="app-card-desc">
+                        Deploy a five-mech strike squad against relentless xeno swarms. Real-time tactical combat with instant pause, directional armor, and deep MechLab refits.
+                    </p>
+                    <div class="app-card-footer">
+                        <span class="app-status">Coming Soon</span>
+                        <span class="app-cta-text">View &rarr;</span>
                     </div>
                 </a>
 
-                <a href="viastellis.html" style="text-decoration: none; transition: transform 0.3s; display: block;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="width: 200px; aspect-ratio: 1/1; overflow: hidden; border-radius: 40px; border: 1px solid rgba(209, 204, 192, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                        <img src="App/ViaStellis/viastellis-icon.png" alt="ViaStellis" style="width: 100%; height: 100%; object-fit: cover;">
+                <a href="viastellis.html" class="app-card" id="card-viastellis">
+                    <div class="app-card-top">
+                        <div class="app-card-icon">
+                            <img src="App/ViaStellis/viastellis-icon.png" alt="ViaStellis">
+                        </div>
+                        <div class="app-card-meta">
+                            <div class="app-card-genre">Astrology &amp; Tarot</div>
+                            <h3 class="app-card-title">ViaStellis</h3>
+                        </div>
+                    </div>
+                    <p class="app-card-desc">
+                        Your personal digital astrologer supporting both Western and Vedic traditions, natal charts, tarot spreads, and tailored readings with Stella.
+                    </p>
+                    <div class="app-card-footer">
+                        <span class="app-status live">Google Play &amp; Web</span>
+                        <span class="app-cta-text">View &rarr;</span>
                     </div>
                 </a>
 
-                <a href="mechswarm.html" style="text-decoration: none; transition: transform 0.3s; display: block;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="width: 200px; aspect-ratio: 1/1; overflow: hidden; border-radius: 40px; border: 1px solid rgba(209, 204, 192, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                        <img src="App/MechSwarm/mechswarm-icon.png" alt="Mech Swarm: Tactics" style="width: 100%; height: 100%; object-fit: cover;">
+                <a href="spamstop.html" class="app-card" id="card-spamstop">
+                    <div class="app-card-top">
+                        <div class="app-card-icon">
+                            <img src="App/SpamStop/spamstop-icon.png" alt="SpamStop">
+                        </div>
+                        <div class="app-card-meta">
+                            <div class="app-card-genre">Privacy Utility</div>
+                            <h3 class="app-card-title">SpamStop</h3>
+                        </div>
+                    </div>
+                    <p class="app-card-desc">
+                        On-device SMS and MMS filtering that silences political, marketing, and scam texts while keeping your default messaging app untouched.
+                    </p>
+                    <div class="app-card-footer">
+                        <span class="app-status live">Available on Google Play</span>
+                        <span class="app-cta-text">View &rarr;</span>
+                    </div>
+                </a>
+
+                <a href="retroTAP.html" class="app-card" id="card-retrotap">
+                    <div class="app-card-top">
+                        <div class="app-card-icon">
+                            <img src="App/retroTAP/retrotap-icon.png" alt="retroTAP">
+                        </div>
+                        <div class="app-card-meta">
+                            <div class="app-card-genre">Arcade Reflex</div>
+                            <h3 class="app-card-title">retroTAP</h3>
+                        </div>
+                    </div>
+                    <p class="app-card-desc">
+                        Fast, rhythmic arcade reflex action with escalating speeds, combo streaks, prestige tiers, and pure offline high-score mastery.
+                    </p>
+                    <div class="app-card-footer">
+                        <span class="app-status live">Available on Google Play</span>
+                        <span class="app-cta-text">View &rarr;</span>
                     </div>
                 </a>
 
             </div>
         </div>
-    </div>
+    </main>
 
     <footer>
-        <p>&copy; 2026 ACALI STUDIOS</p>
-        <p style="font-size: 0.75rem; color: #888; margin-top: 8px;">ACALI Studios is a DBA of Pacific Summit Industries, LLC.</p>
-        <div class="footer-links" style="margin-bottom: 20px;">
-            <a href="press.html">Press</a>
+        <p class="footer-brand">&copy; 2026 ACALI STUDIOS</p>
+        <p class="footer-dba">ACALI Studios is a DBA of Pacific Summit Industries, LLC.</p>
+
+        <div class="footer-group">
+            <div class="footer-links">
+                <a href="press.html">Press</a>
+                <a href="mailto:acali@acalistudios.com">Contact</a>
+                <a href="https://play.google.com/store/apps/dev?id=6166750682823683209" target="_blank" rel="noopener">Google Play Studio</a>
+            </div>
         </div>
-        <div class="footer-links">
-            <span style="font-size: 0.75rem; color: #888; display: block; margin-bottom: 10px;">PRIVACY POLICIES</span>
-            <a href="/App/retroTAP/privacy-policy">RetroTAP</a>
-            <a href="/App/SpamStop/privacy-policy">SpamStop</a>
-            <a href="https://viastellis.com/privacy" target="_blank" rel="noopener">ViaStellis</a>
-            <a href="/App/MechSwarm/privacy-policy">Mech Swarm</a>
+
+        <div class="footer-group" style="margin-bottom: 0;">
+            <span class="footer-group-label">Privacy Policies</span>
+            <div class="footer-links">
+                <a href="App/AlteraSum/privacy-policy.html">AlteraSum</a>
+                <a href="App/MechSwarm/privacy-policy.html">Mech Swarm</a>
+                <a href="https://viastellis.com/privacy" target="_blank" rel="noopener">ViaStellis</a>
+                <a href="App/SpamStop/privacy-policy.html">SpamStop</a>
+                <a href="App/retroTAP/privacy-policy.html">retroTAP</a>
+            </div>
         </div>
     </footer>
 
