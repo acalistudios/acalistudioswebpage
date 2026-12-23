@@ -92,6 +92,25 @@
             margin-top: 40px;
         }
 
+        .download-button {
+            display: inline-block;
+            padding: 18px 42px;
+            background: linear-gradient(135deg, #78dce8, #38bdf8);
+            color: #0a111a;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 5px;
+            transition: transform 0.2s, filter 0.2s;
+            font-family: 'Georgia', serif;
+        }
+
+        .download-button:hover {
+            transform: scale(1.05);
+            filter: brightness(1.08);
+        }
+
         .store-button {
             display: inline-block;
             padding: 16px 32px;
@@ -184,7 +203,7 @@
         </div>
 
         <div class="cta-row">
-            <span class="store-button">Coming Soon on Google Play</span>
+            <a href="https://play.google.com/store/apps/dev?id=6166750682823683209" class="download-button" target="_blank" rel="noopener">Get it on Google Play</a>
             <span class="store-button">Coming Soon on Desktop &amp; iOS</span>
         </div>
     </div>
